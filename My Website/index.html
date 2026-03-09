@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYU ANIME</title>
+
+    <!-- 🔹 Favicon Fix -->
+    <link rel="icon" href="https://www.google.com/favicon.ico" type="image/x-icon">
+
+    <!-- 🔹 AdSense Script -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6344564721851418"
+     crossorigin="anonymous"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
+            background-color: #FFF5F7;
+            background-image: 
+                radial-gradient(#FFB6C1 15%, transparent 16%),
+                radial-gradient(#E6E6FA 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-container {
+            text-align: center;
+            background: white;
+            padding: 60px 80px;
+            border-radius: 30px;
+            border: 4px solid #FFB6C1;
+            box-shadow: 8px 8px 0px #FF69B4;
+            max-width: 90%;
+            position: relative;
+        }
+
+        .ad-banner {
+            width: 100%;
+            max-width: 320px;
+            margin: 25px auto;
+        }
+
+        .instagram-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .instagram-icon:hover { transform: scale(1.1); }
+        .instagram-icon svg { width: 30px; height: 30px; fill: white; }
+
+        .logo-text {
+            font-size: 8rem;
+            font-weight: 900;
+            color: #FF69B4;
+            text-shadow: 4px 4px 0px #FFF, 8px 8px 0px #FFB6C1, 12px 12px 0px rgba(0,0,0,0.1);
+            letter-spacing: 8px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .logo-text span { display: inline-block; transition: transform 0.2s; }
+        .logo-text span:hover { transform: translateY(-10px) rotate(-5deg); }
+
+        .subtitle {
+            font-size: 3rem;
+            color: #9370DB;
+            font-weight: bold;
+            letter-spacing: 15px;
+            margin-top: 20px;
+            text-shadow: 3px 3px 0px #E6E6FA;
+        }
+
+        .timer-container {
+            margin-top: 20px;
+            font-size: 2rem;
+            color: #FF69B4;
+            font-weight: bold;
+        }
+
+        .download-btn, .nav-btn {
+            margin-top: 20px;
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            background-color: #FF69B4;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #C71585;
+            transition: all 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: inherit;
+            display: block;
+            width: 80%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-btn:hover, .nav-btn:hover {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #C71585;
+        }
+
+        .download-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            background-color: #ccc;
+            box-shadow: 0 6px 0 #999;
+        }
+
+        .small-text { margin-top: 30px; color: #888; font-size: 1rem; font-weight: normal; }
+
+        .corner { position: fixed; font-size: 3rem; opacity: 0.6; }
+        .corner-tl { top: 20px; left: 20px; }
+        .corner-tr { top: 20px; right: 20px; }
+        .corner-bl { bottom: 20px; left: 20px; }
+        .corner-br { bottom: 20px; right: 20px; }
+
+        /* 🔹 Welcome Box */
+        .welcome-box {
+            display: none;
+            background: white;
+            border: 4px solid #FF69B4;
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px #FFB6C1;
+            padding: 60px;
+            font-size: 3rem;
+            color: #FF69B4;
+            text-align: center;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            padding: 10px 40px;
+            background: #9370DB;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #6A5ACD;
+        }
+
+        .back-btn:hover { transform: translateY(3px); box-shadow: 0 1px 0 #6A5ACD; }
+
+        @media (max-width: 768px) {
+            .main-container { padding: 40px 30px; }
+            .logo-text { font-size: 4rem; letter-spacing: 4px; }
+            .subtitle { font-size: 2rem; letter-spacing: 8px; }
+            .download-btn, .nav-btn { padding: 15px 35px; font-size: 1.2rem; }
+            .welcome-box { font-size: 2rem; padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="corner corner-tl">🌸</div>
+    <div class="corner corner-tr">✨</div>
+    <div class="corner corner-bl">🎀</div>
+    <div class="corner corner-br">💕</div>
+
+    <div class="main-container" id="main">
+        <a href="https://www.instagram.com/___ayu_____12?igsh=bGp5dGIweDB3cWJr" target="_blank" class="instagram-icon" title="Follow on Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/>
+            </svg>
+        </a>
+
+        <!-- 🔸 पहला बैनर ऐड -->
+        <div class="ad-banner">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-app-pub-5404185748351488"
+                 data-ad-slot="5753931962"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <h1 class="logo-text"><span>A</span><span>Y</span><span>U</span></h1>
+        <h2 class="subtitle">ANIME</h2>
+
+        <!-- 🔹 Timer Display -->
+        <div class="timer-container" id="timer">⏳ 10 seconds</div>
+
+        <button class="download-btn disabled" id="downloadBtn" onclick="downloadAPK()" disabled>📥 Download APK</button>
+
+        <!-- 🔹 Extra Buttons -->
+        <button class="nav-btn" onclick="showWelcome('Page 1')">Page 1</button>
+        <button class="nav-btn" onclick="showWelcome('Page 2')">Page 2</button>
+        <button class="nav-btn" onclick="showWelcome('Page 3')">Page 3</button>
+        <button class="nav-btn" onclick="showWelcome('Page 4')">Page 4</button>
+        <button class="nav-btn" onclick="showWelcome('Page 5')">Page 5</button>
+        <button class="nav-btn" onclick="showWelcome('Page 6')">Page 6</button>
+
+        <!-- 🔸 दूसरा बैनर ऐड -->
+        <div class="ad-banner">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-app-pub-5404185748351488"
+                 data-ad-slot="9480482037"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <p class="small-text">Free Download | Version 1.0</p>
+    </div>
+
+    <!-- 🔹 Welcome Box -->
+    <div class="welcome-box" id="welcomeBox">
+        <h1>Welcome Welcome</h1>
+        <button class="back-btn" onclick="goBack()">⬅ Back to Home</button>
+    </div>
+
+    <script>
+        let timer = 10;
+        const downloadBtn = document.getElementById('downloadBtn');
+        const timerDisplay = document.getElementById('timer');
+
+        const timerInterval = setInterval(() => {
+            timer--;
+            timerDisplay.textContent = `⏳ ${timer} seconds`;
+
+            if (timer <= 0) {
+                clearInterval(timerInterval);
+                timerDisplay.style.display = 'none';
+                downloadBtn.classList.remove('disabled');
+                downloadBtn.disabled = false;
+            }
+        }, 1000);
+
+        function downloadAPK() {
+            if (downloadBtn.disabled) return;
+            
+            const apkUrl = 'https://github.com/ayushokun-collab/ayu-anime-apk/releases/download/v3.8/AYU.ANIME_v3.8.21._mod.1.apk';
+            const btn = document.querySelector('.download-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ Downloading...';
+            btn.style.backgroundColor = '#9370DB';
+            window.open(apkUrl, '_blank');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.backgroundColor = '#FF69B4';
+            }, 4000);
+        }
+
+        function showWelcome(pageName) {
+            document.getElementById('main').style.display = 'none';
+            const box = document.getElementById('welcomeBox');
+            box.style.display = 'block';
+            box.querySelector('h1').textContent = `Welcome Welcome - ${pageName}`;
+        }
+
+        function goBack() {
+            document.getElementById('welcomeBox').style.display = 'none';
+            document.getElementById('main').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
